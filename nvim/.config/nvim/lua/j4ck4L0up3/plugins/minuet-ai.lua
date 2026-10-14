@@ -8,6 +8,7 @@ return {
 			context_window = 2048,
 			throttle = 1000,
 			debounce = 400,
+			enabled = false,
 			provider_options = {
 				openai_fim_compatible = {
 					api_key = "TERM",
@@ -20,12 +21,12 @@ return {
 			},
 			virtualtext = {
 				auto_trigger_ft = {
-					"lua",
-					"python",
-					"go",
-					"rust",
-					"typescript",
-					"typescriptreact",
+					-- "lua",
+					-- "python",
+					-- "go",
+					-- "rust",
+					-- "typescript",
+					-- "typescriptreact",
 				},
 				keymap = {
 					accept = "<A-y>",

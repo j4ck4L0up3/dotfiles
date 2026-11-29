@@ -22,6 +22,7 @@ return {
 				args = { "--port", "${port}" },
 			},
 		}
+
 		dap.configurations.rust = {
 			{
 				name = "Launch",
@@ -34,6 +35,18 @@ return {
 				stopOnEntry = false,
 			},
 		}
+
+		dap.configurations.c = {
+			name = "Launch",
+			type = "codelldb",
+			request = "launch",
+			program = function()
+				return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/build/", "file")
+			end,
+			cwd = "${workspaceFolder}",
+			stopOnEntry = false,
+		}
+		dap.configurations.cpp = dap.configurations.c
 
 		-- Key Bindings
 		dap.listeners.before.attach.dapui_config = function()

@@ -1,6 +1,8 @@
 return {
 	"neovim/nvim-lspconfig",
 	ft = {
+		"c",
+		"cpp",
 		"python",
 		"go",
 		"rust",
@@ -75,6 +77,16 @@ return {
 					end
 					vim.cmd("edit")
 				end, opts)
+
+				local client = vim.lsp.get_client_by_id(ev.data.client_id)
+				if client and client.name == "clangd" then
+					keymap.set(
+						"n",
+						"<leader>ch",
+						"<cmd>LspClangdSwitchSourceHeader<CR>",
+						{ buffer = ev.buf, desc = "Switch source/header" }
+					)
+				end
 			end,
 		})
 
@@ -92,6 +104,21 @@ return {
 			local hl = "DiagnosticSign" .. type
 			vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
 		end
+
+		lspconfig("clangd", {
+			capabilities = capabilities,
+			cmd = {
+				"clangd",
+				"--background-index",
+				"--clangd-tidy",
+				"--header-insertion=iwyu",
+				"--completion-style=detailed",
+				"-j=4",
+				"--query-driver=/usr/bin/*gcc*,/usr/bin/*g++*",
+				"--fallback-style=Google",
+			},
+		})
+		enable("clangd")
 
 		lspconfig("gopls", {
 			capabilities = capabilities,
@@ -149,6 +176,8 @@ return {
 			end,
 		})
 		enable("gdscript")
+
+		enable("jdtls", false)
 
 		mason.setup()
 	end,

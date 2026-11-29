@@ -44,6 +44,8 @@ return {
 		mason_tool_installer.setup({
 			ensure_installed = {
 				"prettier",
+				"clang-format",
+				"codelldb",
 				"golines",
 				"stylua",
 				"rustywind",

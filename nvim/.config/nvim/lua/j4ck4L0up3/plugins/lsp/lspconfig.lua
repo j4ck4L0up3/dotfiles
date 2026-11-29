@@ -1,11 +1,20 @@
 return {
 	"neovim/nvim-lspconfig",
-	ft = { "python", "go", "rust", "lua", "ruby", "javascript", "typescript", "sql" },
+	ft = {
+		"python",
+		"go",
+		"rust",
+		"lua",
+		"ruby",
+		"javascript",
+		"typescript",
+		"java",
+		"sql",
+	},
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
 		{ "antosha417/nvim-lsp-file-operations", config = true },
 		{ "folke/neodev.nvim", opts = {} },
-		{ "mfussenegger/nvim-jdtls" },
 	},
 	config = function()
 		local lspconfig = vim.lsp.config

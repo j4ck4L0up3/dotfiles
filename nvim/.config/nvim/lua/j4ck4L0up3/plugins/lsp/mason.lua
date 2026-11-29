@@ -23,6 +23,7 @@ return {
 
 		mason_lspconfig.setup({
 			automatic_installation = true,
+			automatic_enable = { exclude = { "jdtls" } },
 			ensure_installed = {
 				"bashls",
 				"clangd",
@@ -48,6 +49,10 @@ return {
 				"rustywind",
 				"sqruff",
 				"golangci-lint",
+				"jdtls",
+				"java-debug-adapter",
+				"java-test",
+				"google-java-format",
 			},
 		})
 	end,

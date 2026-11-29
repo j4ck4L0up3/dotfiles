@@ -10,6 +10,7 @@ return {
 				typescript = { "prettier" },
 				javascriptreact = { "prettier" },
 				typescriptreact = { "prettier" },
+				java = { "google-java-format" },
 				css = { "prettier" },
 				html = { "prettier" },
 				go = { "golines" },

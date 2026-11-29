@@ -10,8 +10,9 @@ return {
 		local parsers = {
 			"json",
 			"javascript",
-			"go",
 			"typescript",
+			"java",
+			"go",
 			"tsx",
 			"yaml",
 			"html",

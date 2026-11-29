@@ -177,3 +177,7 @@ export PATH=/home/j4ck4l0up3/.opencode/bin:$PATH
 
 # ollama context window manual set
 export OLLAMA_CONTEXT_LENGTH=65536
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

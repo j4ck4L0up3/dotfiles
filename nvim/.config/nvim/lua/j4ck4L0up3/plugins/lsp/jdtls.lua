@@ -52,20 +52,35 @@ return {
 		local function start()
 			local root = vim.fs.root(0, { "mvnw", "gradlew", "pom.xml", "build.gradle", "build.gradle.kts", ".git" })
 				or vim.fs.dirname(vim.api.nvim_buf_get_name(0))
-			local workspace = vim.fn.stdpath("cache") .. "/jdtls/workspace/" .. vim.fs.basename(root)
+			local workspace = vim.fn.stdpath("cache") .. "/jdtls/workspace/" .. vim.fn.sha256(root):sub(1, 12)
+
+			-- NOTE: add gradle wrapper checksums here
+			local trusted_wrappers = {
+				"621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+			}
+			local checksums = vim.tbl_map(function(h)
+				return { sha256 = h, allowed = true }
+			end, trusted_wrappers)
+
+			local java_settings = {
+				signatureHelp = { enabled = true },
+				contentProvider = { preferred = "fernflower" },
+				imports = {
+					gradle = {
+						wrapper = {
+							checksums = checksums,
+						},
+					},
+				},
+			}
 
 			jdtls.start_or_attach({
 				cmd = { data .. "/mason/bin/jdtls", "-data", workspace },
 				root_dir = root,
 				capabilities = require("cmp_nvim_lsp").default_capabilities(),
-				init_options = { bundles = bundles() },
+				init_options = { bundles = bundles(), settings = { java = java_settings } },
 				on_attach = on_attach,
-				settings = {
-					java = {
-						signatureHelp = { enabled = true },
-						contentProvider = { preferred = "fernflower" },
-					},
-				},
+				settings = { java = java_settings },
 			})
 		end
 

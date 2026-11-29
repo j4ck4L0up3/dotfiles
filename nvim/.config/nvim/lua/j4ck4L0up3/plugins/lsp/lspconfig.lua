@@ -110,11 +110,11 @@ return {
 			cmd = {
 				"clangd",
 				"--background-index",
-				"--clangd-tidy",
+				"--clang-tidy",
 				"--header-insertion=iwyu",
 				"--completion-style=detailed",
 				"-j=4",
-				"--query-driver=/usr/bin/*gcc*,/usr/bin/*g++*",
+				"--query-driver=/usr/bin/gcc*,/usr/bin/g++*,/usr/bin/c++,/usr/bin/cc",
 				"--fallback-style=Google",
 			},
 		})
